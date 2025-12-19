@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>一年级科技班人工智能课学习总结</title>
+    
+    <!-- 微信/QQ特殊优化 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-touch-fullscreen" content="yes">
+    
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#3b82f6',
+              secondary: '#f97316',
+              dark: {
+                bg: '#1e293b',
+                text: '#f8fafc'
+              }
+            },
+            fontFamily: {
+              sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .content-auto {
+          content-visibility: auto;
+        }
+        .text-gradient {
+          background-clip: text;
+          -webkit-background-clip: text;
+          color: transparent;
+        }
+        .bg-gradient-blue-orange {
+          background-image: linear-gradient(to right, #3b82f6, #f97316);
+        }
+        .bg-gradient-blue-purple {
+          background-image: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+        .bg-gradient-orange-red {
+          background-image: linear-gradient(to right, #f97316, #ef4444);
+        }
+        
+        /* 新增：选项选择效果样式 */
+        .quiz-option.selected {
+          border-color: #3b82f6;
+          background-color: #eff6ff;
+        }
+        .quiz-option.correct {
+          border-color: #10b981;
+          background-color: #d1fae5;
+        }
+        .quiz-option.correct .checkmark {
+          border-color: #10b981;
+          background-color: #10b981;
+          color: white;
+        }
+        .quiz-option.incorrect {
+          border-color: #ef4444;
+          background-color: #fee2e2;
+        }
+        .quiz-option.incorrect .checkmark {
+          border-color: #ef4444;
+        }
+      }
+    </style>
+    <style>
+      /* 防止微信/QQ调整字体大小 */
+      * {
+        -webkit-text-size-adjust: 100%;
+        -moz-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      
+      /* 移动端触摸反馈优化 */
+      button, .quiz-option {
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* 修复iOS滚动卡顿 */
+      .scroll-fix {
+        -webkit-overflow-scrolling: touch;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-blue-50 to-orange-50 text-slate-800 scroll-fix">
+    <!-- 页面顶部 -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-opacity-80 bg-white border-b border-blue-200 shadow-sm">
+      <div class="container mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="text-blue-600">
+            <i class="fa-solid fa-robot text-2xl md:text-3xl"></i>
+          </div>
+          <h1 class="text-lg md:text-2xl font-bold bg-gradient-blue-orange text-gradient">
+            一年级科技班学习总结
+          </h1>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8">
+          <button class="nav-btn font-medium text-blue-600 border-b-2 border-blue-600" data-target="ai-programming">AI编程学习</button>
+          <button class="nav-btn font-medium hover:text-blue-600" data-target="structure-building">结构搭建</button>
+          <button class="nav-btn font-medium hover:text-blue-600" data-target="quiz">知识测验</button>
+        </div>
+        
+        <button class="p-2 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors" id="theme-toggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="container mx-auto px-4 py-6 md:py-8">
+      <!-- 英雄区域 -->
+      <section class="mb-12 md:mb-16 text-center">
+        <div>
+          <h2 class="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-blue-orange text-gradient">
+            一年级科技班人工智能课学习总结
+          </h2>
+          <p class="text-base md:text-xl text-slate-600 max-w-2xl mx-auto mb-6 md:mb-8">
+            以下是我们近期学习的AI编程和结构搭建课程的知识点
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+            <button class="nav-btn px-5 md:px-6 py-2.5 md:py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full shadow-lg shadow-blue-200 transition-all flex items-center gap-2" data-target="ai-programming">
+              <i class="fa-solid fa-code"></i> 查看AI编程学习
+            </button>
+            <button class="nav-btn px-5 md:px-6 py-2.5 md:py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-full shadow-lg shadow-orange-200 transition-all flex items-center gap-2" data-target="structure-building">
+              <i class="fa-solid fa-tools"></i> 查看结构搭建学习
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI编程学习部分 -->
+      <section id="ai-programming" class="mb-16 md:mb-20">
+        <div class="text-center mb-8 md:mb-10">
+          <h2 class="text-2xl md:text-3xl font-bold mb-3 inline-block bg-gradient-blue-purple text-gradient">
+            AI编程学习
+          </h2>
+          <div class="w-24 md:w-32 h-1 bg-gradient-blue-purple mx-auto mt-2 rounded-full"></div>
+          <p class="text-slate-600 mt-4 max-w-2xl mx-auto">
+            我们学习了多个精彩的AI编程主题项目，每个项目都包含了不同的编程知识点
+          </p>
+        </div>
+        
+        <!-- 课程主题展示区 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-12 md:mb-16">
+          <!-- 课程卡片 1 -->
+          <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+            <div class="p-4 md:p-6">
+              <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-3 md:mb-4">
+                <i class="fa-solid fa-person-running text-xl md:text-2xl"></i>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold mb-2">竞走挑战赛</h3>
+              <p class="text-slate-600 mb-4 text-sm md:text-base">通过使⽤键盘来控制⻆⾊的运动，感受程序与键盘之间的交互效果，理解程序中的顺序结构。</p>
+              <div class="flex flex-wrap gap-1 md:gap-2">
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">移动控制</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">速度调节</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">顺序结构</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 课程卡片 2 -->
+          <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+            <div class="p-4 md:p-6">
+              <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-3 md:mb-4">
+                <i class="fa-solid fa-person-fighting text-xl md:text-2xl"></i>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold mb-2">火柴人战争</h3>
+              <p class="text-slate-600 mb-4 text-sm md:text-base">掌握简单事件、造型、移动相关积⽊的使⽤；通过⽕柴⼈⽃争中⻆⾊的绘制与制作，掌握画板绘制⻆⾊、图形的⽅法，理解⻆⾊造型的变化。</p>
+              <div class="flex flex-wrap gap-1 md:gap-2">
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">角色控制</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">绘制角色</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">动画效果</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 课程卡片 3 -->
+          <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+            <div class="p-4 md:p-6">
+              <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-3 md:mb-4">
+                <i class="fa-solid fa-magic text-xl md:text-2xl"></i>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold mb-2">神奇魔术</h3>
+              <p class="text-slate-600 mb-4 text-sm md:text-base">创作魔术表演效果，学习隐藏与显示控制和时间管理。</p>
+              <div class="flex flex-wrap gap-1 md:gap-2">
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">外观切换</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">时间控制</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">事件触发</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 课程卡片 4 -->
+          <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+            <div class="p-4 md:p-6">
+              <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-3 md:mb-4">
+                <i class="fa-solid fa-music text-xl md:text-2xl"></i>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold mb-2">闻鸡起舞</h3>
+              <p class="text-slate-600 mb-4 text-sm md:text-base">通过修改相关积⽊的时间参数，合理的安排⻆⾊的出场顺序，理解程序的顺序结构。</p>
+              <div class="flex flex-wrap gap-1 md:gap-2">
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">循环结构</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">事件响应</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">参数修改</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 课程卡片 5 -->
+          <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+            <div class="p-4 md:p-6">
+              <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center mb-3 md:mb-4">
+                <i class="fa-solid fa-puzzle-piece text-xl md:text-2xl"></i>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold mb-2">走迷宫</h3>
+              <p class="text-slate-600 mb-4 text-sm md:text-base">开发迷宫探索游戏，掌握条件判断和路径规划逻辑。</p>
+              <div class="flex flex-wrap gap-1 md:gap-2">
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">条件判断</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">循环执行</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">路径查找</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 课程卡片 6 -->
+          <div class="bg-white rounded-xl md:rounded-2xl shadow-lg overflow-hidden border border-slate-100 hover:shadow-xl transition-all">
+            <div class="p-4 md:p-6">
+              <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center mb-3 md:mb-4">
+                <i class="fa-solid fa-user-gear text-xl md:text-2xl"></i>
+              </div>
+              <h3 class="text-lg md:text-xl font-bold mb-2">AI脸萌工坊</h3>
+              <p class="text-slate-600 mb-4 text-sm md:text-base">体验基础人脸识别技术，根据自己的表情切换对应角色的不同表情造型。</p>
+              <div class="flex flex-wrap gap-1 md:gap-2">
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">AI应用</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">人脸识别</span>
+                <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs md:text-sm">条件判断</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 编程知识图谱区 -->
+        <div class="bg-white rounded-xl md:rounded-2xl shadow-xl p-4 md:p-8">
+          <h3 class="text-xl md:text-2xl font-bold mb-6 text-center">编程知识图谱</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-6 md:mt-8">
+            <div class="bg-blue-50 p-4 md:p-5 rounded-xl">
+              <h3 class="text-lg md:text-xl font-semibold mb-2 text-blue-600">基础操作</h3>
+              <ul class="list-disc pl-4 md:pl-5 text-slate-700 space-y-1 text-sm md:text-base">
+                <li>移动/外观积木使用</li>
+                <li>角色移动与造型切换</li>
+                <li>场景背景设置</li>
+              </ul>
+            </div>
+            
+            <div class="bg-purple-50 p-4 md:p-5 rounded-xl">
+              <h3 class="text-lg md:text-xl font-semibold mb-2 text-purple-600">交互控制</h3>
+              <ul class="list-disc pl-4 md:pl-5 text-slate-700 space-y-1 text-sm md:text-base">
+                <li>键盘事件响应</li>
+                <li>鼠标点击交互</li>
+                <li>程序交互逻辑</li>
+              </ul>
+            </div>
+            
+            <div class="bg-green-50 p-4 md:p-5 rounded-xl">
+              <h3 class="text-lg md:text-xl font-semibold mb-2 text-green-600">创作技能</h3>
+              <ul class="list-disc pl-4 md:pl-5 text-slate-700 space-y-1 text-sm md:text-base">
+                <li>画板工具使用</li>
+                <li>角色绘制方法</li>
+                <li>动画效果制作</li>
+              </ul>
+            </div>
+            
+            <div class="bg-yellow-50 p-4 md:p-5 rounded-xl">
+              <h3 class="text-lg md:text-xl font-semibold mb-2 text-yellow-600">结构概念</h3>
+              <ul class="list-disc pl-4 md:pl-5 text-slate-700 space-y-1 text-sm md:text-base">
+                <li>顺序结构（时间参数控制）</li>
+                <li>循环结构（重复执行积木）</li>
+                <li>单分支结构（如果积木）</li>
+              </ul>
+            </div>
+            
+            <div class="bg-red-50 p-4 md:p-5 rounded-xl">
+              <h3 class="text-lg md:text-xl font-semibold mb-2 text-red-600">AI应用</h3>
+              <ul class="list-disc pl-4 md:pl-5 text-slate-700 space-y-1 text-sm md:text-base">
+                <li>人脸识别技术基础</li>
+                <li>图像识别应用</li>
+                <li>AI项目实践</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结构搭建学习部分 -->
+      <section id="structure-building" class="mb-16 md:mb-20">
+        <div class="text-center mb-8 md:mb-10">
+          <h2 class="text-2xl md:text-3xl font-bold mb-3 inline-block bg-gradient-orange-red text-gradient">
+            结构搭建学习
+          </h2>
+          <div class="w-24 md:w-32 h-1 bg-gradient-orange-red mx-auto mt-2 rounded-full"></div>
+          <p class="text-slate-600 mt-4 max-w-2xl mx-auto">
+            在结构搭建学习中，我们探索了简单机械原理，动手实践搭建了各种有趣的作品
+          </p>
+        </div>
+        
+        <div class="space-y-8 md:space-y-10">
+          <!-- 结构搭建分类 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <!-- 杠杆原理 -->
+            <div class="bg-white rounded-xl md:rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+              <div class="bg-orange-500 p-4 md:p-6 text-white flex items-center gap-3 md:gap-4">
+                <div class="w-12 h-12 md:w-16 md:h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                  <i class="fa-solid fa-shuffle text-2xl md:text-3xl"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold">杠杆原理</h3>
+              </div>
+              
+              <div class="p-4 md:p-6">
+                <p class="text-slate-600 mb-4 md:mb-6 text-sm md:text-base">学习杠杆的基本原理和分类，了解如何利用杠杆改变力的大小和方向。</p>
+                
+                <!-- 核心概念 -->
+                <div class="mb-4 md:mb-6">
+                  <h4 class="text-base md:text-lg font-semibold mb-2 md:mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-yellow-500"></i>
+                    核心概念
+                  </h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">省力杠杆：动力臂大于阻力臂，可以省力但费距离</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">费力杠杆：阻力臂大于动力臂，费力但省距离</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">等臂杠杆：动力臂等于阻力臂，不省力也不费力</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <!-- 搭建项目 -->
+                <div>
+                  <h4 class="text-base md:text-lg font-semibold mb-2 md:mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-tools text-blue-500"></i>
+                    搭建项目
+                  </h4>
+                  <div class="space-y-3 md:space-y-4">
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl">
+                      <div class="sm:w-2/3">
+                        <h5 class="text-base md:text-lg font-semibold mb-1">投石机</h5>
+                        <p class="text-slate-600 text-xs md:text-sm">利用费力杠杆原理，虽然费力但能将物体投射到很远的距离。</p>
+                      </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl">
+                      <div class="sm:w-2/3">
+                        <h5 class="text-base md:text-lg font-semibold mb-1">水井轱辘</h5>
+                        <p class="text-slate-600 text-xs md:text-sm">应用轮轴原理，是省力杠杆的一种，能轻松提起深井中的水桶。</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 齿轮传动 -->
+            <div class="bg-white rounded-xl md:rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+              <div class="bg-blue-500 p-4 md:p-6 text-white flex items-center gap-3 md:gap-4">
+                <div class="w-12 h-12 md:w-16 md:h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                  <i class="fa-solid fa-cog text-2xl md:text-3xl"></i>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold">齿轮传动</h3>
+              </div>
+              
+              <div class="p-4 md:p-6">
+                <p class="text-slate-600 mb-4 md:mb-6 text-sm md:text-base">探索齿轮的工作原理和不同类型的齿轮传动方式。</p>
+                
+                <!-- 核心概念 -->
+                <div class="mb-4 md:mb-6">
+                  <h4 class="text-base md:text-lg font-semibold mb-2 md:mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-yellow-500"></i>
+                    核心概念
+                  </h4>
+                  <ul class="space-y-2">
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">齿轮加速：大齿轮带动小齿轮，可以降低速度但增加扭矩</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">齿轮减速：小齿轮带动大齿轮，可以增加速度但降低扭矩</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">锥齿轮传动：用于改变传动方向的齿轮结构</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                      <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                      <span class="text-slate-600 text-sm md:text-base">多级传动：多个齿轮组合使用，实现复杂的运动传递</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <!-- 搭建项目 -->
+                <div>
+                  <h4 class="text-base md:text-lg font-semibold mb-2 md:mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-tools text-blue-500"></i>
+                    搭建项目
+                  </h4>
+                  <div class="space-y-3 md:space-y-4">
+                    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 p-3 md:p-4 bg-slate-50 rounded-lg md:rounded-xl">
+                      <div class="sm:w-2/3">
+                        <h5 class="text-base md:text-lg font-semibold mb-1">离心机</h5>
+                        <p class="text-slate-600 text-xs md:text-sm">利用齿轮传动原理，通过高速旋转实现物质的分离。</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 学习收获 -->
+          <div class="bg-gradient-to-r from-blue-50 to-orange-50 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8 shadow-lg">
+            <h3 class="text-xl md:text-2xl font-bold mb-4 text-center">结构搭建学习收获</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+              <div class="bg-white p-3 md:p-4 rounded-xl shadow flex flex-col items-center text-center">
+                <div class="w-10 h-10 md:w-14 md:h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-2 md:mb-4">
+                  <i class="fa-solid fa-flask text-lg md:text-2xl"></i>
+                </div>
+                <h4 class="text-base md:text-lg font-semibold mb-1 md:mb-2">科学知识</h4>
+                <p class="text-slate-600 text-xs md:text-sm">了解杠杆、齿轮等简单机械的科学原理</p>
+              </div>
+              
+              <div class="bg-white p-3 md:p-4 rounded-xl shadow flex flex-col items-center text-center">
+                <div class="w-10 h-10 md:w-14 md:h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-2 md:mb-4">
+                  <i class="fa-solid fa-hand text-lg md:text-2xl"></i>
+                </div>
+                <h4 class="text-base md:text-lg font-semibold mb-1 md:mb-2">动手能力</h4>
+                <p class="text-slate-600 text-xs md:text-sm">提升空间想象力和精细操作能力</p>
+              </div>
+              
+              <div class="bg-white p-3 md:p-4 rounded-xl shadow flex flex-col items-center text-center">
+                <div class="w-10 h-10 md:w-14 md:h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-2 md:mb-4">
+                  <i class="fa-solid fa-puzzle-piece text-lg md:text-2xl"></i>
+                </div>
+                <h4 class="text-base md:text-lg font-semibold mb-1 md:mb-2">问题解决</h4>
+                <p class="text-slate-600 text-xs md:text-sm">学习如何分析问题并找到解决方案</p>
+              </div>
+              
+              <div class="bg-white p-3 md:p-4 rounded-xl shadow flex flex-col items-center text-center">
+                <div class="w-10 h-10 md:w-14 md:h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-2 md:mb-4">
+                  <i class="fa-solid fa-users text-lg md:text-2xl"></i>
+                </div>
+                <h4 class="text-base md:text-lg font-semibold mb-1 md:mb-2">团队合作</h4>
+                <p class="text-slate-600 text-xs md:text-sm">在搭建过程中学会与同学协作</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 知识小测验 -->
+      <section id="quiz" class="mb-16 md:mb-20">
+        <div class="text-center mb-8 md:mb-10">
+          <h2 class="text-2xl md:text-3xl font-bold mb-3">知识小测验</h2>
+          <p class="text-slate-600">
+            测试对编程和结构搭建知识的理解，获取即时反馈和趣味解释
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-xl md:rounded-2xl shadow-xl p-4 md:p-6 lg:p-8">
+          <div class="flex justify-between items-center mb-4 md:mb-6">
+            <h3 class="text-lg md:text-xl font-semibold" id="question-number">问题 1/5</h3>
+            <div class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-xs md:text-sm" id="score-display">
+              得分: 0
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="text-xl md:text-2xl font-bold mb-4 md:mb-6" id="question-text">如果我们想让机器人重复做一个动作，应该用什么积木？</h4>
+            
+            <div class="space-y-3 md:space-y-4" id="options-container">
+              <button class="quiz-option w-full text-left p-3 md:p-4 rounded-lg md:rounded-xl transition-colors border border-slate-200 hover:bg-slate-50" data-index="0">
+                <div class="flex items-center gap-3">
+                  <div class="checkmark w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center border border-slate-300 text-xs md:text-sm">A</div>
+                  <span class="text-base md:text-lg">移动10步</span>
+                </div>
+              </button>
+              
+              <button class="quiz-option w-full text-left p-3 md:p-4 rounded-lg md:rounded-xl transition-colors border border-slate-200 hover:bg-slate-50" data-index="1">
+                <div class="flex items-center gap-3">
+                  <div class="checkmark w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center border border-slate-300 text-xs md:text-sm">B</div>
+                  <span class="text-base md:text-lg">重复执行</span>
+                </div>
+              </button>
+              
+              <button class="quiz-option w-full text-left p-3 md:p-4 rounded-lg md:rounded-xl transition-colors border border-slate-200 hover:bg-slate-50" data-index="2">
+                <div class="flex items-center gap-3">
+                  <div class="checkmark w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center border border-slate-300 text-xs md:text-sm">C</div>
+                  <span class="text-base md:text-lg">如果...那么</span>
+                </div>
+              </button>
+              
+              <button class="quiz-option w-full text-left p-3 md:p-4 rounded-lg md:rounded-xl transition-colors border border-slate-200 hover:bg-slate-50" data-index="3">
+                <div class="flex items-center gap-3">
+                  <div class="checkmark w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center border border-slate-300 text-xs md:text-sm">D</div>
+                  <span class="text-base md:text-lg">下一个造型</span>
+                </div>
+              </button>
+            </div>
+          </div>
+          
+          <div id="feedback" class="mt-4 hidden p-3 md:p-4 rounded-lg">
+            <h5 class="font-bold mb-2">反馈</h5>
+            <p id="feedback-text" class="text-sm md:text-base"></p>
+          </div>
+          
+          <button class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg md:rounded-xl transition-all shadow-md shadow-blue-200 mt-6 md:mt-8" id="next-question">
+            下一题
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-slate-800 text-white py-6 md:py-8">
+      <div class="container mx-auto px-4">
+        <div class="text-center">
+          <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4 flex items-center gap-2 justify-center">
+            <i class="fa-solid fa-robot"></i> 一年级科技班人工智能课学习总结
+          </h3>
+          <p class="text-slate-300 mb-4 md:mb-6 max-w-2xl mx-auto text-sm md:text-base">
+            希望孩子们在科技世界中获得更多乐趣和成长！
+          </p>
+          <!-- 分享到微信按钮 -->
+          <div class="mb-4 md:mb-6">
+            <button id="share-btn" class="px-5 md:px-6 py-2 md:py-2.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-full shadow-lg shadow-green-200 transition-all flex items-center gap-2 mx-auto text-sm md:text-base">
+              <i class="fa-solid fa-share-alt"></i> 分享给同学
+            </button>
+          </div>
+          <div class="mt-4 md:mt-6 pt-3 md:pt-4 border-t border-slate-700 text-center text-slate-400 text-sm">
+            <p>苏州科技城外国语学校 章苏娥 2025.12</p>
+            <p class="mt-1 text-xs">建议在微信/QQ中打开以获得最佳体验</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    <!-- 分享提示 -->
+    <div id="share-tips" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+      <div class="bg-white rounded-xl p-4 md:p-6 max-w-sm w-full">
+        <div class="text-center">
+          <h3 class="text-lg font-bold mb-3">分享提示</h3>
+          <p class="text-slate-600 mb-4 text-sm md:text-base">点击右上角"..."或"分享"按钮，发送给朋友或分享到朋友圈</p>
+          <div class="mb-4">
+            <i class="fa-solid fa-share-from-square text-4xl text-blue-500"></i>
+          </div>
+          <button id="close-share-tips" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg">
+            知道了
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <script>
+      // 检测是否在微信/QQ中打开
+      function isInWechatOrQQ() {
+        const ua = navigator.userAgent.toLowerCase();
+        return ua.indexOf('micromessenger') > -1 || ua.indexOf('qq/') > -1;
+      }
+      
+      if (isInWechatOrQQ()) {
+        console.log('当前在微信或QQ浏览器中打开');
+      }
+      
+      // 导航栏跳转功能
+      document.querySelectorAll('.nav-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const targetId = button.getAttribute('data-target');
+          if (targetId) {
+            document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+            
+            // 更新导航栏按钮状态
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+              btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+            });
+            
+            // 为当前点击的按钮添加选中状态
+            button.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+          }
+        });
+      });
+      
+      // 分享功能
+      const shareBtn = document.getElementById('share-btn');
+      const shareTips = document.getElementById('share-tips');
+      const closeShareTips = document.getElementById('close-share-tips');
+      
+      if (shareBtn) {
+        shareBtn.addEventListener('click', () => {
+          if (isInWechatOrQQ()) {
+            // 在微信/QQ中，显示分享提示
+            shareTips.classList.remove('hidden');
+          } else {
+            // 在其他浏览器中，使用Web Share API
+            if (navigator.share) {
+              navigator.share({
+                title: '一年级科技班人工智能课学习总结',
+                text: '看看我们学习的AI编程和结构搭建知识！',
+                url: window.location.href,
+              })
+              .catch(error => console.log('分享失败:', error));
+            } else {
+              // 不支持Web Share API，显示提示
+              shareTips.classList.remove('hidden');
+            }
+          }
+        });
+      }
+      
+      if (closeShareTips) {
+        closeShareTips.addEventListener('click', () => {
+          shareTips.classList.add('hidden');
+        });
+      }
+      
+      // 点击遮罩层关闭分享提示
+      shareTips.addEventListener('click', (e) => {
+        if (e.target === shareTips) {
+          shareTips.classList.add('hidden');
+        }
+      });
+      
+      // 主题切换功能
+      document.getElementById('theme-toggle').addEventListener('click', function() {
+        document.body.classList.toggle('bg-gradient-to-br');
+        document.body.classList.toggle('from-blue-50');
+        document.body.classList.toggle('to-orange-50');
+        document.body.classList.toggle('bg-slate-900');
+        document.body.classList.toggle('text-slate-800');
+        document.body.classList.toggle('text-white');
+        
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('fa-moon')) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+        }
+      });
+      
+      // 知识测验功能
+      const quizData = [
+        {
+          question: "如果我们想让机器人重复做一个动作，应该用什么积木？",
+          options: ["移动10步", "重复执行", "如果...那么", "下一个造型"],
+          correctAnswer: 1,
+          feedback: "正确！'重复执行'积木可以让机器人重复执行某个动作，这是编程中的循环结构。"
+        },
+        {
+          question: "杠杆原理中，动力臂大于阻力臂的杠杆叫什么？",
+          options: ["省力杠杆", "费力杠杆", "等臂杠杆", "加速杠杆"],
+          correctAnswer: 0,
+          feedback: "正确！动力臂大于阻力臂的是省力杠杆，可以省力但需要移动更长的距离。"
+        },
+        {
+          question: "在源码编辑器编程中，哪个积木可以检测键盘按键被按下？",
+          options: ["当开始被点击", "当角色被点击", "当按下空格键", "等待1秒"],
+          correctAnswer: 2,
+          feedback: "正确！'当按下空格键'积木可以检测键盘按键事件，还可以选择其他按键。"
+        },
+        {
+          question: "齿轮传动中，大齿轮带动小齿轮会有什么效果？",
+          options: ["增加速度，降低扭矩", "降低速度，增加扭矩", "速度和扭矩都不变", "改变运动方向"],
+          correctAnswer: 0,
+          feedback: "正确！大齿轮带动小齿轮可以增加速度，但会降低扭矩。"
+        },
+        {
+          question: "AI脸萌工坊用到了什么AI技术？",
+          options: ["语音识别", "人脸识别", "机器翻译", "自动驾驶"],
+          correctAnswer: 1,
+          feedback: "正确！AI脸萌工坊使用了人脸识别技术，可以根据表情切换角色的造型。"
+        }
+      ];
+      
+      let currentQuestion = 0;
+      let score = 0;
+      let selectedOption = null;
+      
+      // 获取DOM元素
+      const questionNumberElement = document.getElementById('question-number');
+      const questionTextElement = document.getElementById('question-text');
+      const optionsContainer = document.getElementById('options-container');
+      const scoreDisplay = document.getElementById('score-display');
+      const feedbackElement = document.getElementById('feedback');
+      const feedbackTextElement = document.getElementById('feedback-text');
+      const nextButton = document.getElementById('next-question');
+      
+      // 初始化测验
+      function loadQuestion() {
+        const currentQuizData = quizData[currentQuestion];
+        
+        // 更新问题编号和文本
+        questionNumberElement.textContent = `问题 ${currentQuestion + 1}/${quizData.length}`;
+        questionTextElement.textContent = currentQuizData.question;
+        
+        // 清空选项容器
+        optionsContainer.innerHTML = '';
+        
+        // 添加选项
+        currentQuizData.options.forEach((option, index) => {
+          const optionElement = document.createElement('button');
+          optionElement.className = 'quiz-option w-full text-left p-3 md:p-4 rounded-lg md:rounded-xl transition-colors border border-slate-200 hover:bg-slate-50';
+          optionElement.dataset.index = index;
+          
+          const letters = ['A', 'B', 'C', 'D'];
+          
+          optionElement.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="checkmark w-5 h-5 md:w-6 md:h-6 rounded-full flex items-center justify-center border border-slate-300 text-xs md:text-sm">${letters[index]}</div>
+              <span class="text-base md:text-lg">${option}</span>
+            </div>
+          `;
+          
+          // 添加点击事件
+          optionElement.addEventListener('click', () => selectOption(optionElement, index));
+          
+          optionsContainer.appendChild(optionElement);
+        });
+        
+        // 重置选择状态
+        selectedOption = null;
+        feedbackElement.classList.add('hidden');
+        
+        // 如果是最后一题，更改按钮文本
+        if (currentQuestion === quizData.length - 1) {
+          nextButton.textContent = '查看结果';
+        } else {
+          nextButton.textContent = '下一题';
+        }
+      }
+      
+      // 选择选项
+      function selectOption(optionElement, index) {
+        // 如果已经选择了选项，则不允许再次选择
+        if (selectedOption !== null) return;
+        
+        // 移除所有选项的选中状态
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('selected', 'correct', 'incorrect');
+        });
+        
+        // 添加选中状态
+        optionElement.classList.add('selected');
+        selectedOption = index;
+        
+        // 检查答案
+        const isCorrect = index === quizData[currentQuestion].correctAnswer;
+        
+        // 显示反馈
+        feedbackElement.classList.remove('hidden');
+        if (isCorrect) {
+          optionElement.classList.add('correct');
+          feedbackTextElement.textContent = quizData[currentQuestion].feedback;
+          feedbackElement.className = 'mt-4 p-3 md:p-4 rounded-lg bg-green-50 border border-green-200';
+          score++;
+          scoreDisplay.textContent = `得分: ${score}`;
+        } else {
+          optionElement.classList.add('incorrect');
+          feedbackTextElement.textContent = "不正确，再试试看！正确答案是：" + 
+            quizData[currentQuestion].options[quizData[currentQuestion].correctAnswer];
+          feedbackElement.className = 'mt-4 p-3 md:p-4 rounded-lg bg-red-50 border border-red-200';
+          
+          // 高亮显示正确答案
+          const correctOption = document.querySelector(`.quiz-option[data-index="${quizData[currentQuestion].correctAnswer}"]`);
+          if (correctOption) {
+            correctOption.classList.add('correct');
+          }
+        }
+      }
+      
+      // 下一题或查看结果
+      nextButton.addEventListener('click', function() {
+        if (selectedOption === null) {
+          alert('请先选择一个答案！');
+          return;
+        }
+        
+        if (currentQuestion < quizData.length - 1) {
+          currentQuestion++;
+          loadQuestion();
+        } else {
+          // 显示最终结果
+          const percentage = Math.round((score / quizData.length) * 100);
+          let message = `测验完成！\n\n`;
+          message += `你的得分: ${score}/${quizData.length} (${percentage}%)\n\n`;
+          
+          if (percentage >= 80) {
+            message += '太棒了！你对AI编程和结构搭建的知识掌握得很好！';
+          } else if (percentage >= 60) {
+            message += '不错！你对大部分知识点有了解，继续加油！';
+          } else {
+            message += '继续努力！复习一下上面的内容，你会掌握得更好！';
+          }
+          
+          alert(message);
+          
+          // 重置测验
+          currentQuestion = 0;
+          score = 0;
+          selectedOption = null;
+          scoreDisplay.textContent = '得分: 0';
+          loadQuestion();
+        }
+      });
+      
+      // 页面加载时初始化第一题
+      document.addEventListener('DOMContentLoaded', loadQuestion);
+    </script>
+  </body>
+</html>
